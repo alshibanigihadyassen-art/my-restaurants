@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Pasta - Bilingual Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cinzel:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF8C00;
+            --secondary-color: #D2691E;
+            --background-color: #FFF5EE;
+            --text-color: #4A2E00;
+            --highlight-color: #FFDAB9;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1546548989-70335e693120?q=85&fm=jpg&crop=entropy&cs=srgb&w=1400');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background 0.5s ease-in-out;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            animation: fadeInScale 2s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            color: var(--highlight-color);
+            margin: 0;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content h1::after {
+            content: attr(data-i18n); /* Dynamic content */
+            display: block;
+            font-family: 'Italiana', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-top: -10px;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 20px auto 40px;
+            font-weight: 300;
+        }
+
+        .menu-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 80px;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 120px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 60px;
+            padding-bottom: 40px;
+        }
+
+        .menu-item-card {
+            background-color: #FFFFFF;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            opacity: 0;
+            animation: slideInUp 1s ease-out forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .menu-item-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .menu-item-card:hover .item-image {
+            transform: scale(1.1);
+        }
+
+        .item-content {
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            min-height: 200px;
+        }
+
+        .item-content h3 {
+            font-family: 'Italiana', serif;
+            font-size: 2.8rem;
+            color: var(--secondary-color);
+            margin: 0 0 15px;
+        }
+
+        .item-content p {
+            font-size: 1rem;
+            color: var(--text-color);
+            margin: 0 0 25px;
+            font-weight: 300;
+            flex-grow: 1;
+        }
+
+        .item-price {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-top: auto;
+            text-align: right;
+            border-top: 1px dashed var(--highlight-color);
+            padding-top: 15px;
+        }
+
+        .item-price span {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        #language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        #language-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        #search-bar {
+            padding: 18px 30px;
+            border-radius: 50px;
+            border: none;
+            width: 400px;
+            font-size: 1.1rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+        #search-bar:focus {
+            outline: none;
+            box-shadow: 0 0 25px rgba(255, 140, 0, 0.8);
+            transform: scale(1.05);
+        }
+
+        #category-filter {
+            padding: 18px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            background-color: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            appearance: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        #category-filter:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .special-offer-section {
+            margin-top: 120px;
+            padding: 70px;
+            background-color: var(--secondary-color);
+            color: var(--background-color);
+            border-radius: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .special-offer-section h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            margin: 0 0 25px;
+            color: var(--primary-color);
+        }
+
+        .special-offer-section p {
+            font-family: 'Italiana', serif;
+            font-size: 2rem;
+            margin: 0;
+            color: var(--highlight-color);
+        }
+        
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 4.5rem;
+            }
+            .hero-content h1::after {
+                font-size: 1.4rem;
+            }
+            .section-title {
+                font-size: 3rem;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .item-content h3 {
+                font-size: 2.2rem;
+            }
+            .item-price {
+                font-size: 1.8rem;
+            }
+            .controls {
+                flex-direction: column;
+                gap: 20px;
+            }
+            #search-bar {
+                width: 90%;
+            }
+            .special-offer-section {
+                padding: 40px;
+            }
+            .special-offer-section h2 {
+                font-size: 3rem;
+            }
+            .special-offer-section p {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="language-toggle">AR</div>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 data-i18n="mainTitle">Planet Pasta</h1>
+            <p data-i18n="heroText">
+                A Culinary Journey into the World of Italian Flavors. Every dish is a masterpiece crafted with passion and the finest ingredients.
+            </p>
+        </div>
+    </section>
+
+    <div class="menu-container">
+        
+        <div class="controls">
+            <input type="text" id="search-bar" data-i18n="searchPlaceholder">
+            <select id="category-filter">
+                <option value="all" data-i18n="allItems"></option>
+                <option value="meals" data-i18n="mealsCategory"></option>
+                <option value="add-ons" data-i18n="addonsCategory"></option>
+                <option value="drinks" data-i18n="drinksCategory"></option>
+            </select>
+        </div>
+
+        <div class="menu-section" id="meals-section" data-category="meals">
+            <h2 class="section-title" data-i18n="mealsSection">Meals</h2>
+            <div class="menu-grid">
+                <div class="menu-item-card" data-name="lasagna" data-category="meals">
+                    <img src="imagass/Lasagna.jpeg" alt="Lasagna" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="lasagnaTitle">Lasagna</h3>
+                        <p data-i18n="lasagnaDesc">Rich layers of fresh lasagna pasta are intertwined with a classic Bolognese sauce and seasoned minced meat, all topped with a generous layer of melted mozzarella cheese.</p>
+                        <div class="item-price">900 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="alfredo pasta" data-category="meals">
+                    <img src="imagass/Alfrido.jpeg" alt="Alfredo Pasta" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="alfredoTitle">Alfredo Pasta</h3>
+                        <p data-i18n="alfredoDesc">A creamy blend of rich Alfredo sauce, made with butter and fine cheese, served with golden grilled chicken pieces over fettuccine pasta.</p>
+                        <div class="item-price">900 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="kabsa pasta" data-category="meals">
+                    <img src="imagass/Kabsa.jpeg" alt="Kabsa Pasta" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="kabsaTitle">Kabsa Pasta</h3>
+                        <p data-i18n="kabsaDesc">A unique Oriental flavor meets pasta in an innovative dish. Enjoy the distinctive Kabsa spices and tender chicken pieces for an unparalleled experience.</p>
+                        <div class="item-price">500 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="bechamel pasta" data-category="meals">
+                    <img src="imagass/Bashmil.jpeg" alt="Béchamel Pasta" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="bechamelTitle">Béchamel Pasta</h3>
+                        <p data-i18n="bechamelDesc">Golden pasta baked in the oven, drenched in a creamy béchamel sauce, and stuffed with your choice of minced meat or fresh vegetables.</p>
+                        <div class="item-price">450 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="cheese pasta" data-category="meals">
+                    <img src="imagass/Chese.jpeg" alt="Cheese Pasta" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="cheeseTitle">Cheese Pasta</h3>
+                        <p data-i18n="cheeseDesc">For lovers of rich flavors, this dish is filled with melted cheese sauce, perfect for an irresistible, creamy experience.</p>
+                        <div class="item-price">400 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="yogurt pasta" data-category="meals">
+                    <img src="imagass/Yougert.jpeg" alt="Yogurt Pasta" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="yogurtTitle">Yogurt Pasta</h3>
+                        <p data-i18n="yogurtDesc">A light and refreshing dish that combines pasta with a special yogurt sauce, perfect for a healthy and delicious meal.</p>
+                        <div class="item-price">200 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="vegetable pasta" data-category="meals">
+                    <img src="imagass/Vegtebals.jpeg" alt="Vegetable Pasta" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="vegetableTitle">Vegetable Pasta</h3>
+                        <p data-i18n="vegetableDesc">A celebration of colors and flavors, where a rich tomato sauce harmonizes with a variety of fresh, seasonal vegetables.</p>
+                        <div class="item-price">500 <span>YER</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="add-ons-section" data-category="add-ons">
+            <h2 class="section-title" data-i18n="addonsSection">Add-ons</h2>
+            <div class="menu-grid">
+                <div class="menu-item-card" data-name="extra cheese" data-category="add-ons">
+                    <img src="imagass/Extrachesse.jpeg" alt="Extra cheese" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="extraCheeseTitle">Extra cheese (mozzarella or parmesan)</h3>
+                        <p data-i18n="extraCheeseDesc">Add a generous sprinkle of your favorite cheese to elevate any dish.</p>
+                        <div class="item-price">300 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="extra grilled vegetables" data-category="add-ons">
+                    <img src="imagass/Extragrilled.jpeg" alt="Extra grilled vegetables" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="extraVeggiesTitle">Extra grilled vegetables</h3>
+                        <p data-i18n="extraVeggiesDesc">Enhance your meal with a mix of perfectly grilled, fresh vegetables.</p>
+                        <div class="item-price">300 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="side sauces" data-category="add-ons">
+                    <img src="imagass/Sidesauces.jpeg" alt="Side sauces" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="sideSaucesTitle">Side sauces (hot sauce, Alfredo)</h3>
+                        <p data-i18n="sideSaucesDesc">Choose from our selection of savory sauces to complement your dish.</p>
+                        <div class="item-price">300 <span>YER</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section" id="drinks-section" data-category="drinks">
+            <h2 class="section-title" data-i18n="drinksSection">Drinks</h2>
+            <div class="menu-grid">
+                <div class="menu-item-card" data-name="natural juices" data-category="drinks">
+                    <img src="imagass/Naturaojuices.jpeg" alt="Natural juices" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="juicesTitle">Natural juices (mango, lemon, orange)</h3>
+                        <p data-i18n="juicesDesc">Quench your thirst with our freshly squeezed natural juices.</p>
+                        <div class="item-price">300 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="mineral water" data-category="drinks">
+                    <img src="imagass/Mineralwater.jpeg" alt="Mineral water" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="waterTitle">Mineral water</h3>
+                        <p data-i18n="waterDesc">Stay refreshed with a bottle of cold mineral water.</p>
+                        <div class="item-price">300 <span>YER</span></div>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-name="soda" data-category="drinks">
+                    <img src="imagass/Softdrinks.jpeg" alt="Soda" class="item-image" />
+                    <div class="item-content">
+                        <h3 data-i18n="sodaTitle">Soda</h3>
+                        <p data-i18n="sodaDesc">Enjoy a classic, fizzy soda with your meal.</p>
+                        <div class="item-price">300 <span>YER</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="special-offer-section">
+            <h2 data-i18n="offerTitle">Special Offer</h2>
+            <p data-i18n="offerDesc">
+                Enjoy your favorite meal with free delivery for all university students in specified areas.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                mainTitle: "Planet Pasta",
+                heroText: "A Culinary Journey into the World of Italian Flavors. Every dish is a masterpiece crafted with passion and the finest ingredients.",
+                searchPlaceholder: "Search for a dish...",
+                allItems: "All Items",
+                mealsCategory: "Meals",
+                addonsCategory: "Add-ons",
+                drinksCategory: "Drinks",
+                mealsSection: "Meals",
+                addonsSection: "Add-ons",
+                drinksSection: "Drinks",
+                offerTitle: "Special Offer",
+                offerDesc: "Enjoy your favorite meal with free delivery for all university students in specified areas.",
+                lasagnaTitle: "Lasagna",
+                lasagnaDesc: "Rich layers of fresh lasagna pasta are intertwined with a classic Bolognese sauce and seasoned minced meat, all topped with a generous layer of melted mozzarella cheese.",
+                alfredoTitle: "Alfredo Pasta",
+                alfredoDesc: "A creamy blend of rich Alfredo sauce, made with butter and fine cheese, served with golden grilled chicken pieces over fettuccine pasta.",
+                kabsaTitle: "Kabsa Pasta",
+                kabsaDesc: "A unique Oriental flavor meets pasta in an innovative dish. Enjoy the distinctive Kabsa spices and tender chicken pieces for an unparalleled experience.",
+                bechamelTitle: "Béchamel Pasta",
+                bechamelDesc: "Golden pasta baked in the oven, drenched in a creamy béchamel sauce, and stuffed with your choice of minced meat or fresh vegetables.",
+                cheeseTitle: "Cheese Pasta",
+                cheeseDesc: "For lovers of rich flavors, this dish is filled with melted cheese sauce, perfect for an irresistible, creamy experience.",
+                yogurtTitle: "Yogurt Pasta",
+                yogurtDesc: "A light and refreshing dish that combines pasta with a special yogurt sauce, perfect for a healthy and delicious meal.",
+                vegetableTitle: "Vegetable Pasta",
+                vegetableDesc: "A celebration of colors and flavors, where a rich tomato sauce harmonizes with a variety of fresh, seasonal vegetables.",
+                extraCheeseTitle: "Extra cheese (mozzarella or parmesan)",
+                extraCheeseDesc: "Add a generous sprinkle of your favorite cheese to elevate any dish.",
+                extraVeggiesTitle: "Extra grilled vegetables",
+                extraVeggiesDesc: "Enhance your meal with a mix of perfectly grilled, fresh vegetables.",
+                sideSaucesTitle: "Side sauces (hot sauce, Alfredo)",
+                sideSaucesDesc: "Choose from our selection of savory sauces to complement your dish.",
+                juicesTitle: "Natural juices (mango, lemon, orange)",
+                juicesDesc: "Quench your thirst with our freshly squeezed natural juices.",
+                waterTitle: "Mineral water",
+                waterDesc: "Stay refreshed with a bottle of cold mineral water.",
+                sodaTitle: "Soda",
+                sodaDesc: "Enjoy a classic, fizzy soda with your meal."
+            },
+            ar: {
+                mainTitle: "كوكب الباستا",
+                heroText: "رحلة طعام إلى عالم النكهات الإيطالية. كل طبق هو تحفة فنية مصنوعة بشغف وأجود المكونات.",
+                searchPlaceholder: "ابحث عن طبق...",
+                allItems: "جميع الأصناف",
+                mealsCategory: "الوجبات",
+                addonsCategory: "إضافات",
+                drinksCategory: "مشروبات",
+                mealsSection: "الوجبات",
+                addonsSection: "إضافات",
+                drinksSection: "مشروبات",
+                offerTitle: "عرض خاص",
+                offerDesc: "استمتع بوجبتك المفضلة مع توصيل مجاني لجميع طلاب الجامعات في المناطق المحددة.",
+                lasagnaTitle: "لازانيا",
+                lasagnaDesc: "طبقات غنية من معكرونة اللازانيا الطازجة تتداخل مع صلصة البولونيز الكلاسيكية واللحم المفروم المتبل، تعلوها طبقة سخية من جبنة الموزاريلا الذائبة.",
+                alfredoTitle: "باستا ألفريدو",
+                alfredoDesc: "مزيج كريمي من صلصة ألفريدو الغنية، المصنوعة من الزبدة والجبنة الفاخرة، تقدم مع قطع الدجاج المشوي الذهبية فوق معكرونة الفيتوتشيني.",
+                kabsaTitle: "باستا كبسة",
+                kabsaDesc: "نكهة شرقية فريدة تلتقي بالباستا في طبق مبتكر. استمتع بتوابل الكبسة المميزة وقطع الدجاج الطرية لتجربة لا مثيل لها.",
+                bechamelTitle: "باستا بشاميل",
+                bechamelDesc: "باستا ذهبية مخبوزة في الفرن، مغمورة بصلصة البشاميل الكريمية، ومحشوة بخيارك من اللحم المفروم أو الخضار الطازجة.",
+                cheeseTitle: "باستا بالجبن",
+                cheeseDesc: "لعشاق النكهات الغنية، طبق يفيض بصلصة الجبن الذائبة، مثالي لتجربة كريمية لا تقاوم.",
+                yogurtTitle: "باستا بالزبادي",
+                yogurtDesc: "طبق خفيف ومنعش يجمع بين الباستا وصلصة الزبادي الخاصة، مثالي لوجبة صحية وشهية.",
+                vegetableTitle: "باستا بالخضار",
+                vegetableDesc: "احتفال بالألوان والنكهات، حيث تتناغم صلصة الطماطم الغنية مع تشكيلة من الخضار الموسمية الطازجة.",
+                extraCheeseTitle: "جبنة إضافية (موزاريلا أو بارميزان)",
+                extraCheeseDesc: "أضف رشة سخية من جبنتك المفضلة للارتقاء بأي طبق.",
+                extraVeggiesTitle: "خضار مشوية إضافية",
+                extraVeggiesDesc: "عزز وجبتك بمزيج من الخضار الطازجة والمشوية بشكل مثالي.",
+                sideSaucesTitle: "صلصات جانبية (صلصة حارة، ألفريدو)",
+                sideSaucesDesc: "اختر من تشكيلتنا من الصلصات اللذيذة لتكمل طبقك.",
+                juicesTitle: "عصائر طبيعية (مانجو، ليمون، برتقال)",
+                juicesDesc: "اروي عطشك بعصائرنا الطبيعية الطازجة.",
+                waterTitle: "مياه معدنية",
+                waterDesc: "ابقَ منتعشاً بزجاجة من المياه المعدنية الباردة.",
+                sodaTitle: "مشروبات غازية",
+                sodaDesc: "استمتع بمشروب غازي كلاسيكي مع وجبتك."
+            }
+        };
+
+        let currentLang = 'en';
+
+        function updateContent() {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[currentLang][key];
+                } else if (el.tagName === 'OPTION') {
+                    el.textContent = translations[currentLang][key];
+                } else {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelector('#language-toggle').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+            document.querySelector('#search-bar').style.textAlign = currentLang === 'ar' ? 'right' : 'left';
+            document.querySelector('.item-price').style.textAlign = currentLang === 'ar' ? 'right' : 'left';
+        }
+
+        document.getElementById('language-toggle').addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            updateContent();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContent();
+
+            const searchBar = document.getElementById('search-bar');
+            const categoryFilter = document.getElementById('category-filter');
+            const menuSections = document.querySelectorAll('.menu-section');
+            const menuItems = document.querySelectorAll('.menu-item-card');
+
+            const filterAndSearch = () => {
+                const searchTerm = searchBar.value.toLowerCase().trim();
+                const selectedCategory = categoryFilter.value;
+
+                menuItems.forEach(item => {
+                    const itemName = item.getAttribute('data-name').toLowerCase();
+                    const itemCategory = item.getAttribute('data-category');
+                    
+                    const matchesSearch = itemName.includes(searchTerm);
+                    const matchesCategory = selectedCategory === 'all' || itemCategory === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        item.classList.remove('hidden');
+                        item.style.animation = 'slideInUp 1s ease-out forwards';
+                    } else {
+                        item.classList.add('hidden');
+                        item.style.animation = 'none';
+                    }
+                });
+
+                menuSections.forEach(section => {
+                    const sectionItems = section.querySelectorAll('.menu-item-card:not(.hidden)');
+                    if (sectionItems.length > 0) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+            };
+
+            searchBar.addEventListener('input', filterAndSearch);
+            categoryFilter.addEventListener('change', filterAndSearch);
+        });
+    </script>
+</body>
+</html>
